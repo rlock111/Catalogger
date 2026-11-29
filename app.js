@@ -8,6 +8,8 @@ var logger = require('morgan');
 const cors = require('cors');
 const passport = require('passport');
 const session = require('express-session');
+const LocalStrategy = require('passport-local').Strategy;
+const User = require('mongoose').model('User');
 
 const indexRouter = require('./app_server/routes/index');
 const apiRoutes = require('./app_api/routes/index');
@@ -29,6 +31,12 @@ app.use(session({
 }));
 app.use(passport.initialize());
 app.use(passport.session());
+
+// use static authenticate method of model in LocalStrategy
+passport.use(new LocalStrategy({ usernameField: 'email' }, User.authenticate()));
+// use static serializeUser and deserializeUser of model for passport session
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
 
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'app_public')));
