@@ -38,24 +38,19 @@ const doRegister = async function (req, res) {
   }
 };
 
-/* POST 'Login' page */
-const doLogin = async function (req, res) {
-  const url = apiOptions.server + '/api/login';
-  try {
-    const response = await axios.post(url, {
-      email: req.body.email,
-      password: req.body.password
-    });
-    if (response.status === 200) {
-      res.redirect('/reviews');
+/* POST 'Login' page - passport.authenticate runs first in the route */
+const doLogin = function (req, res) {
+  res.redirect('/reviews');
+};
+
+/* GET 'Logout' */
+const logout = function (req, res, next) {
+  req.logout(function (err) {
+    if (err) {
+      return next(err);
     }
-  } catch (err) {
-    const status = err.response ? err.response.status : 500;
-    res.status(status).render('error', {
-      message: 'Error logging in',
-      error: err.response ? err.response.data : { message: err.message }
-    });
-  }
+    res.redirect('/login');
+  });
 };
 
 module.exports = {
@@ -64,4 +59,5 @@ module.exports = {
   homeRedirect,
   doRegister,
   doLogin,
+  logout,
 };
