@@ -6,10 +6,11 @@ const register = async function (req, res) {
     return res.status(400).json({ message: "All fields required" });
   }
   try {
-    const user = await User.create({
-      email: req.body.email,
-      password: req.body.password
-    });
+    // passport-local-mongoose hashes and salts the password
+    const user = await User.register(
+      new User({ email: req.body.email }),
+      req.body.password
+    );
     res.status(201).json({ _id: user._id, email: user.email });
   } catch (err) {
     res.status(400).json({ message: "Error registering user", error: err.message });
