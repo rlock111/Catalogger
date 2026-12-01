@@ -12,6 +12,16 @@ html
     nav.navbar
       .container
         a.navbar-brand.logo(href='/reviews') Catalogger
+        if user
+          .d-flex.align-items-center
+            span.navbar-text.text-light.me-3
+              i.fa-solid.fa-user
+              | &nbsp;#{user.email}
+            a.btn.btn-primary.btn-green.logout-button(href='/logout') Logout
+        else
+          .d-flex
+            a.btn.btn-outline-light.me-2(href='/login') Login
+            a.btn.btn-primary.btn-green(href='/register') Register
     .container
       block content
     script(src='/javascripts/bootstrap.bundle.min.js')
