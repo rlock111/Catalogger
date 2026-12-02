@@ -11,7 +11,16 @@ const registerForm = function (req, res) {
 };
 
 const loginForm = function (req, res) {
-  res.render('login', { title: 'Login' });
+  // passport saves the failure message in the session (failureMessage: true)
+  const messages = req.session.messages || [];
+  const success = req.session.success;
+  req.session.messages = [];
+  req.session.success = null;
+  res.render('login', {
+    title: 'Login',
+    error: messages.length ? 'Incorrect email or password' : null,
+    success: success
+  });
 };
 
 const homeRedirect = function (req, res) {
@@ -27,13 +36,16 @@ const doRegister = async function (req, res) {
       password: req.body.password
     });
     if (response.status === 201) {
-      res.redirect('/reviews');
+      req.session.success = 'Account created, please log in';
+      res.redirect('/login');
     }
   } catch (err) {
+    // show the API error message on the register form instead of the error page
     const status = err.response ? err.response.status : 500;
-    res.status(status).render('error', {
-      message: 'Error registering',
-      error: err.response ? err.response.data : { message: err.message }
+    res.status(status).render('register', {
+      title: 'Register',
+      error: err.response ? err.response.data.message : 'Something went wrong, please try again',
+      email: req.body.email
     });
   }
 };

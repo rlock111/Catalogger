@@ -5,6 +5,9 @@ const register = async function (req, res) {
   if (!req.body.email || !req.body.password) {
     return res.status(400).json({ message: "All fields required" });
   }
+  if (req.body.password.length < 6) {
+    return res.status(400).json({ message: "Password must be at least 6 characters" });
+  }
   try {
     // passport-local-mongoose hashes and salts the password
     const user = await User.register(
@@ -13,6 +16,9 @@ const register = async function (req, res) {
     );
     res.status(201).json({ _id: user._id, email: user.email });
   } catch (err) {
+    if (err.name === 'UserExistsError') {
+      return res.status(409).json({ message: "Email already registered" });
+    }
     res.status(400).json({ message: "Error registering user", error: err.message });
   }
 };

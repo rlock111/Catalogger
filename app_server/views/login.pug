@@ -3,13 +3,21 @@ block content
   .auth-page
     .auth-header
       h1 Login
+    if success
+      .alert.alert-success(role="alert")
+        i.fa-solid.fa-circle-check
+        | &nbsp;#{success}
+    if error
+      .alert.alert-danger(role="alert")
+        i.fa-solid.fa-circle-exclamation
+        | &nbsp;#{error}
     form.auth-form(action="/login", method="post", role="form")
       .form-field
         label.field-label(for="email") Email
-        input#email.form-control(type="email", name="email", required)
+        input#email.form-control(type="email", name="email", placeholder="you@example.com", autocomplete="email", required)
       .form-field
         label.field-label(for="password") Password
-        input#password.form-control(type="password", name="password", required)
+        input#password.form-control(type="password", name="password", autocomplete="current-password", required)
       button.auth-button.btn.btn-primary.btn-green(type="submit") Log in
     p.auth-switch
       a(href="/register") Don't have an account? Sign up!

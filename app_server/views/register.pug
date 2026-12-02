@@ -3,13 +3,18 @@ block content
   .auth-page
     .auth-header
       h1 Register
+    if error
+      .alert.alert-danger(role="alert")
+        i.fa-solid.fa-circle-exclamation
+        | &nbsp;#{error}
     form.auth-form(action="/register", method="post", role="form")
       .form-field
         label.field-label(for="email") Email
-        input#email.form-control(type="email", name="email", required)
+        input#email.form-control(type="email", name="email", value=email, placeholder="you@example.com", autocomplete="email", required)
       .form-field
         label.field-label(for="password") Password
-        input#password.form-control(type="password", name="password", required)
+        input#password.form-control(type="password", name="password", minlength="6", autocomplete="new-password", required)
+        small.form-text.text-light At least 6 characters
       button.auth-button.btn.btn-primary.btn-green(type="submit") Register
     p.auth-switch
       a(href="/login") Have an account? Log in!

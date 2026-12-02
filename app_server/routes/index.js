@@ -16,7 +16,7 @@ router.get('/', ctrlAuth.homeRedirect);
 router.get('/register', ctrlAuth.registerForm);
 router.post('/register', ctrlAuth.doRegister);
 router.get('/login', ctrlAuth.loginForm);
-router.post('/login', passport.authenticate('local', { failureRedirect: '/login' }), ctrlAuth.doLogin);
+router.post('/login', passport.authenticate('local', { failureRedirect: '/login', failureMessage: true }), ctrlAuth.doLogin);
 router.get('/logout', ctrlAuth.logout);
 router.get('/reviews', isLoggedIn, ctrlReviews.reviewsList);
 
